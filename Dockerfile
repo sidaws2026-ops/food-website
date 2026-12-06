@@ -1,10 +1,5 @@
-FROM ubuntu:latest
+# Use the official Apache HTTP Server image
+FROM httpd:2.4
 
-RUN apt update
-RUN apt install apache2 -y
-WORKDIR /html
-COPY . .
-
-EXPOSE 3000
-
-CMD ["apachectl", "-D", "FOREGROUND"]
+# Copy your local website files into the Apache document root
+COPY ./public-html/ /usr/local/apache2/htdocs/
