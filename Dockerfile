@@ -1,5 +1,8 @@
-# Use the official Apache HTTP Server image
-FROM httpd:2.4
+# Use the official lightweight Nginx image based on Alpine Linux
+FROM nginx:alpine
 
-# Copy your local website files into the Apache document root
-COPY ./public-html/ /usr/local/apache2/htdocs/
+# Copy all the static website files into the default Nginx public directory
+COPY . /usr/share/nginx/html
+
+# Expose port 80 to allow external access to the container
+EXPOSE 80
