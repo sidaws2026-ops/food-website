@@ -2,9 +2,9 @@ FROM ubuntu:latest
 
 RUN apt update
 RUN apt install apache2 -y
+WORKDIR /html
+COPY . .
 
-COPY index.html /var/www/html/
-
-EXPOSE 80
+EXPOSE 3000
 
 CMD ["apachectl", "-D", "FOREGROUND"]
